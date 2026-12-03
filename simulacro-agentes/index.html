@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulacro de agentes</title>
+<main>
+  <h1>Simulacro de agentes</h1>
+  <p>Datos ficticios. Precio de prueba: 1.000 unidades por entrada.</p>
+  <label for="cantidad">Cantidad de entradas (1 a 10)</label>
+  <input id="cantidad" type="number" min="1" max="10" step="1" value="1">
+  <button id="calcular" type="button">Calcular</button>
+  <p><output id="resultado" aria-live="polite"></output></p>
+</main>
+<!-- Tarea para Claude Code: aplicar 10 % de descuento a partir de 3 entradas.
+     Tarea para Antigravity: comprobar en navegador los casos 1, 2, 3, 10, 0 y 11.
+     Esperado tras el cambio: 1000, 2000, 2700, 9000, error y error.
+     Trabajar solo en esta rama. No usar APIs, credenciales, datos reales ni despliegues.
+     No hacer push ni abrir PR para el ejercicio sin instrucción explícita. -->
+<script>
+  const cantidad = document.querySelector('#cantidad');
+  const resultado = document.querySelector('#resultado');
+  document.querySelector('#calcular').addEventListener('click', () => {
+    const n = cantidad.valueAsNumber;
+    resultado.textContent = Number.isInteger(n) && n >= 1 && n <= 10
+      ? 'Total: ' + (n * 1000)
+      : 'Ingresá una cantidad entera de 1 a 10.';
+  });
+</script>
+</html>
